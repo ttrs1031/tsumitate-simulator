@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#12a76a">
+    <meta http-equiv="Cache-Control" content="no-store">
+    <title>つみたてシミュレーター</title>
+    <link rel="stylesheet" href="style.css?v=1.3.0">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-block">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>つみたてシミュレーター</h1>
+            <p class="eyebrow">将来の資産をシミュレーションしよう</p>
+          </div>
+        </div>
+        <button class="header-reset-button" id="resetButton" type="button" aria-label="入力条件をリセット">リセット</button>
+      </header>
+
+      <nav class="mode-tabs" aria-label="計算モード">
+        <button id="futureModeTab" class="mode-tab is-active" type="button" data-mode="future" aria-selected="true">将来額を計算</button>
+        <button id="targetModeTab" class="mode-tab" type="button" data-mode="target" aria-selected="false">目標から逆算</button>
+      </nav>
+
+      <main>
+        <section class="results-section" aria-labelledby="result-title">
+          <div class="result-card main-result">
+            <span id="result-title">20年後の予想資産</span>
+            <strong id="futureValue">0円</strong>
+            <small id="futureApprox">約0万円</small>
+            <p id="achievementMessage" class="achievement-message">この条件でシミュレーションします</p>
+
+            <div class="summary-grid">
+              <div>
+                <span><i class="mini-icon principal-icon" aria-hidden="true"></i><span id="principalLabel">元本合計</span></span>
+                <strong id="principal">0円</strong>
+              </div>
+              <div>
+                <span><i class="mini-icon profit-icon" aria-hidden="true"></i><span id="profitLabel">運用益</span></span>
+                <strong id="profit">0円</strong>
+              </div>
+              <div>
+                <span><i class="mini-icon rate-icon" aria-hidden="true"></i><span id="profitRateLabel">運用益率</span></span>
+                <strong id="profitRate">0.0%</strong>
+              </div>
+              <div id="targetExtraPanel" class="target-extra-panel">
+                <span><i class="mini-icon principal-icon" aria-hidden="true"></i>現在の投資額</span>
+                <strong id="targetCurrentAmount">0円</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="input-panel" aria-labelledby="input-title">
+          <div class="section-heading">
+            <h2 id="input-title">入力条件</h2>
+            <span class="edit-badge">数値パッドで入力</span>
+          </div>
+
+          <form id="simulation-form">
+            <div id="futureFields" class="mode-fields is-active" data-mode-panel="future">
+              <div class="field">
+                <div class="field-heading">
+                  <label for="initialAmount">現在の投資額</label>
+                  <span>手入力できます</span>
+                </div>
+                <span class="input-with-unit">
+                  <input id="initialAmount" class="number-input" type="text" inputmode="none" data-format="yen" value="1,000,000">
+                  <span>円</span>
+                </span>
+                <input id="initialAmountRange" class="range-input" type="range" min="0" max="50000000" step="10000" value="1000000" aria-label="現在の投資額のスライダー">
+                <div class="range-labels"><span>0円</span><span>50,000,000円</span></div>
+                <p class="preset-label">プリセット</p>
+                <div class="preset-row" aria-label="現在の投資額のプリセット">
+                  <button type="button" data-target="initialAmount" data-value="0">0円</button>
+                  <button type="button" data-target="initialAmount" data-value="1000000">1,000,000円</button>
+                  <button type="button" data-target="initialAmount" data-value="5000000">5,000,000円</button>
+                  <button type="button" data-target="initialAmount" data-value="10000000">10,000,000円</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-heading">
+                  <label for="monthlyAmount">毎月の積立額</label>
+                  <span>手入力できます</span>
+                </div>
+                <span class="input-with-unit">
+                  <input id="monthlyAmount" class="number-input" type="text" inputmode="none" data-format="yen" value="30,000">
+                  <span>円</span>
+                </span>
+                <input id="monthlyAmountRange" class="range-input" type="range" min="0" max="300000" step="1000" value="30000" aria-label="毎月の積立額のスライダー">
+                <div class="range-labels"><span>0円</span><span>300,000円</span></div>
+                <p class="preset-label">プリセット</p>
+                <div class="preset-row" aria-label="毎月の積立額のプリセット">
+                  <button type="button" data-target="monthlyAmount" data-value="10000">10,000円</button>
+                  <button type="button" data-target="monthlyAmount" data-value="30000">30,000円</button>
+                  <button type="button" data-target="monthlyAmount" data-value="50000">50,000円</button>
+                  <button type="button" data-target="monthlyAmount" data-value="100000">100,000円</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-heading">
+                  <label for="annualRate">想定年利</label>
+                  <span>小数入力できます</span>
+                </div>
+                <span class="input-with-unit">
+                  <input id="annualRate" class="number-input" type="text" inputmode="none" min="0" max="15" step="0.1" value="5.0">
+                  <span>%</span>
+                </span>
+                <input id="annualRateRange" class="range-input" type="range" min="0" max="15" step="0.1" value="5" aria-label="想定年利のスライダー">
+                <div class="range-labels"><span>0%</span><span>15%</span></div>
+                <p class="preset-label">プリセット</p>
+                <div class="preset-row" aria-label="想定年利のプリセット">
+                  <button type="button" data-target="annualRate" data-value="1">1%</button>
+                  <button type="button" data-target="annualRate" data-value="3">3%</button>
+                  <button type="button" data-target="annualRate" data-value="5">5%</button>
+                  <button type="button" data-target="annualRate" data-value="7">7%</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-heading">
+                  <label for="years">運用年数</label>
+                  <span>手入力できます</span>
+                </div>
+                <span class="input-with-unit">
+                  <input id="years" class="number-input" type="text" inputmode="none" min="0" max="30" step="1" value="20">
+                  <span>年</span>
+                </span>
+                <input id="yearsRange" class="range-input" type="range" min="0" max="30" step="1" value="20" aria-label="運用年数のスライダー">
+                <div class="range-labels"><span>0年</span><span>30年</span></div>
+                <p class="preset-label">プリセット</p>
+                <div class="preset-row" aria-label="運用年数のプリセット">
+                  <button type="button" data-target="years" data-value="5">5年</button>
+                  <button type="button" data-target="years" data-value="10">10年</button>
+                  <button type="button" data-target="years" data-value="20">20年</button>
+                  <button type="button" data-target="years" data-value="30">30年</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="targetFields" class="mode-fields" data-mode-panel="target">
+              <div class="field">
+                <div class="field-heading">
+                  <label for="targetAmount">目標金額</label>
+                  <span>金額用パッド</span>
+                </div>
+                <span class="input-with-unit">
+                  <input id="targetAmount" class="number-input" type="text" inputmode="none" data-format="yen" value="20,000,000">
+                  <span>円</span>
+                </span>
+                <input id="targetAmountRange" class="range-input" type="range" min="0" max="100000000" step="100000" value="20000000" aria-label="目標金額のスライダー">
+                <div class="range-labels"><span>0円</span><span>100,000,000円</span></div>
+                <p class="preset-label">プリセット</p>
+                <div class="preset-row" aria-label="目標金額のプリセット">
+                  <button type="button" data-target="targetAmount" data-value="5000000">500万円</button>
+                  <button type="button" data-target="targetAmount" data-value="10000000">1,000万円</button>
+                  <button type="button" data-target="targetAmount" data-value="20000000">2,000万円</button>
+                  <button type="button" data-target="targetAmount" data-value="30000000">3,000万円</button>
+                  <button type="button" data-target="targetAmount" data-value="50000000">5,000万円</button>
+                  <button type="button" data-target="targetAmount" data-value="100000000">1億円</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-heading">
+                  <label for="targetInitialAmount">現在の投資額</label>
+                  <span>金額用パッド</span>
+                </div>
+                <span class="input-with-unit">
+                  <input id="targetInitialAmount" class="number-input" type="text" inputmode="none" data-format="yen" value="1,000,000">
+                  <span>円</span>
+                </span>
+                <input id="targetInitialAmountRange" class="range-input" type="range" min="0" max="50000000" step="10000" value="1000000" aria-label="逆算用の現在投資額のスライダー">
+                <div class="range-labels"><span>0円</span><span>50,000,000円</span></div>
+                <p class="preset-label">プリセット</p>
+                <div class="preset-row" aria-label="逆算用の現在投資額のプリセット">
+                  <button type="button" data-target="targetInitialAmount" data-value="0">0円</button>
+                  <button type="button" data-target="targetInitialAmount" data-value="500000">50万円</button>
+                  <button type="button" data-target="targetInitialAmount" data-value="1000000">100万円</button>
+                  <button type="button" data-target="targetInitialAmount" data-value="3000000">300万円</button>
+                  <button type="button" data-target="targetInitialAmount" data-value="5000000">500万円</button>
+                  <button type="button" data-target="targetInitialAmount" data-value="10000000">1,000万円</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-heading">
+                  <label for="targetAnnualRate">想定年利</label>
+                  <span>小数入力できます</span>
+                </div>
+                <span class="input-with-unit">
+                  <input id="targetAnnualRate" class="number-input" type="text" inputmode="none" min="0" max="15" step="0.1" value="5.0">
+                  <span>%</span>
+                </span>
+                <input id="targetAnnualRateRange" class="range-input" type="range" min="0" max="15" step="0.1" value="5" aria-label="逆算用の想定年利のスライダー">
+                <div class="range-labels"><span>0%</span><span>15%</span></div>
+                <p class="preset-label">プリセット</p>
+                <div class="preset-row" aria-label="逆算用の想定年利のプリセット">
+                  <button type="button" data-target="targetAnnualRate" data-value="0">0%</button>
+                  <button type="button" data-target="targetAnnualRate" data-value="3">3%</button>
+                  <button type="button" data-target="targetAnnualRate" data-value="5">5%</button>
+                  <button type="button" data-target="targetAnnualRate" data-value="7">7%</button>
+                  <button type="button" data-target="targetAnnualRate" data-value="10">10%</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-heading">
+                  <label for="targetYears">運用年数</label>
+                  <span>整数入力</span>
+                </div>
+                <span class="input-with-unit">
+                  <input id="targetYears" class="number-input" type="text" inputmode="none" min="0" max="30" step="1" value="30">
+                  <span>年</span>
+                </span>
+                <input id="targetYearsRange" class="range-input" type="range" min="0" max="30" step="1" value="30" aria-label="逆算用の運用年数のスライダー">
+                <div class="range-labels"><span>0年</span><span>30年</span></div>
+                <p class="preset-label">プリセット</p>
+                <div class="preset-row" aria-label="逆算用の運用年数のプリセット">
+                  <button type="button" data-target="targetYears" data-value="5">5年</button>
+                  <button type="button" data-target="targetYears" data-value="10">10年</button>
+                  <button type="button" data-target="targetYears" data-value="15">15年</button>
+                  <button type="button" data-target="targetYears" data-value="20">20年</button>
+                  <button type="button" data-target="targetYears" data-value="30">30年</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="input-note">PCでもスマホでも、入力欄をクリックまたはタップすると数値パッドが開きます。</p>
+          </form>
+        </section>
+
+        <section class="chart-section" aria-labelledby="chart-title">
+          <div class="section-heading">
+            <h2 id="chart-title">資産の推移</h2>
+            <span id="monthlyRateLabel">月利 0%</span>
+          </div>
+          <div class="chart-card">
+            <div id="chart" class="chart line-chart" aria-label="元本と評価額の年ごとの推移グラフ"></div>
+            <div id="chartTooltip" class="chart-tooltip" aria-live="polite"></div>
+            <div class="chart-legend" aria-label="グラフの凡例">
+              <span><i class="legend-line principal-line"></i>元本</span>
+              <span><i class="legend-line value-line"></i>評価額</span>
+              <span id="targetLegend" class="target-legend"><i class="legend-line target-line"></i>目標金額</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="comparison-section" aria-labelledby="comparison-title">
+          <h2 id="comparison-title">年利比較</h2>
+          <div id="rateComparison" class="comparison-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="table-section" aria-labelledby="table-title">
+          <h2 id="table-title">年ごとの推移</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr id="yearlyTableHeader">
+                  <th>年</th>
+                  <th>評価額</th>
+                  <th>元本</th>
+                  <th>運用益</th>
+                </tr>
+              </thead>
+              <tbody id="yearlyTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>この結果は一定の年利で複利運用した場合の簡易シミュレーションです。実際の投資成果を保証するものではありません。税金・手数料・為替・価格変動は考慮していません。必要積立額は、一定の年利で毎月積み立てた場合の概算です。</p>
+        <p id="appVersion" class="app-version">つみたてシミュレーター v1.3.0</p>
+      </footer>
+    </div>
+
+    <div id="keypadOverlay" class="keypad-overlay" hidden></div>
+    <section id="numberPad" class="number-pad" role="dialog" aria-modal="true" aria-labelledby="numberPadTitle" hidden>
+      <div class="number-pad-handle" aria-hidden="true"></div>
+      <div class="number-pad-header">
+        <div>
+          <p id="numberPadTitle">数値を入力</p>
+          <strong id="numberPadDisplay">0</strong>
+          <span id="numberPadUnit">円</span>
+        </div>
+        <button id="numberPadClose" class="number-pad-close" type="button" aria-label="数値入力パッドを閉じる">閉じる</button>
+      </div>
+      <p id="numberPadMessage" class="number-pad-message" aria-live="polite"></p>
+      <div id="numberPadKeys" class="number-pad-keys" aria-label="数値入力ボタン"></div>
+      <div class="number-pad-actions">
+        <button id="numberPadCancel" class="number-pad-cancel" type="button">キャンセル</button>
+        <button id="numberPadApply" class="number-pad-apply" type="button">決定</button>
+      </div>
+    </section>
+
+    <script src="app.js?v=1.3.0"></script>
+  </body>
+</html>
