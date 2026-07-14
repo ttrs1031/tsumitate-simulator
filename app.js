@@ -1,4 +1,4 @@
-const APP_VERSION = "v1.3.0";
+const APP_VERSION = "v1.3.2";
 
 const defaults = {
   initialAmount: 1000000,

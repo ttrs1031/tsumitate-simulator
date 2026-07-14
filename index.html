@@ -6,16 +6,18 @@
     <meta name="theme-color" content="#12a76a">
     <meta http-equiv="Cache-Control" content="no-store">
     <title>つみたてシミュレーター</title>
-    <link rel="stylesheet" href="style.css?v=1.3.0">
+    <link rel="manifest" href="manifest.json?v=1.3.2">
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=1.3.2">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=1.3.2">
+    <link rel="stylesheet" href="style.css?v=1.3.2">
   </head>
   <body>
     <div class="app-shell">
       <header class="app-header">
         <div class="brand-block">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <div>
-            <h1>つみたてシミュレーター</h1>
-            <p class="eyebrow">将来の資産をシミュレーションしよう</p>
+          <h1 class="visually-hidden">つみたてシミュレーター</h1>
+          <div class="logo-stack">
+            <img class="app-logo" src="assets/tsumitate-logo.png?v=1.3.2" alt="つみたてシミュレーター 将来の資産をシミュレーションしよう">
           </div>
         </div>
         <button class="header-reset-button" id="resetButton" type="button" aria-label="入力条件をリセット">リセット</button>
@@ -277,7 +279,7 @@
 
       <footer>
         <p>この結果は一定の年利で複利運用した場合の簡易シミュレーションです。実際の投資成果を保証するものではありません。税金・手数料・為替・価格変動は考慮していません。必要積立額は、一定の年利で毎月積み立てた場合の概算です。</p>
-        <p id="appVersion" class="app-version">つみたてシミュレーター v1.3.0</p>
+        <p id="appVersion" class="app-version">つみたてシミュレーター v1.3.2</p>
       </footer>
     </div>
 
@@ -300,6 +302,6 @@
       </div>
     </section>
 
-    <script src="app.js?v=1.3.0"></script>
+    <script src="app.js?v=1.3.2"></script>
   </body>
 </html>

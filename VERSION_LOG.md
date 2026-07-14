@@ -9,6 +9,60 @@
 - フォルダ整理前に直下へ置いていた初期作業ファイルは `90_初期作業ファイル_退避` に退避する。
 - 以前の最新版フォルダは `90_current_退避` に退避する。
 
+## v1.3.2
+
+保存日: 2026-07-14
+
+### 概要
+
+指定済みのPNG画像を使って、トップ画面ロゴとPWAアイコンを反映。
+
+### 変更内容
+
+- v1.3.1を直接編集せず、`versions/v1.3.1`をコピーして`versions/v1.3.2`を作成
+- 指定済みの`assets/tsumitate-logo.png`をトップ画面ヘッダーのロゴ画像として反映
+- ロゴ画像内にアプリ名と説明文が含まれるため、見た目上の重複テキストを削除し、アクセシビリティ用の見出しは保持
+- 指定済みの`assets/apple-touch-icon.png`をPWAアイコンの元画像として反映
+- `assets/apple-touch-icon.png`から`assets/icon-192.png`、`assets/icon-512.png`、`assets/favicon.png`をリサイズ作成
+- `manifest.json`のPWAアイコン指定を更新
+- CSSとJavaScriptの読み込みクエリを`?v=1.3.2`へ更新
+- ロゴ画像の読み込みに`?v=1.3.2`を付与
+- 画面下部のバージョン表示を`つみたてシミュレーター v1.3.2`に更新
+- 既存の計算機能、タブ、数値入力パッド、グラフ、年利比較、推移表、リセット機能は維持
+
+### 保存場所
+
+- `versions/v1.3.2`
+- フォルダ直下の最新版
+
+## v1.3.1
+
+保存日: 2026-07-14
+
+### 概要
+
+トップ画面にロゴ画像を追加し、PWA用アイコン、favicon、apple-touch-icon、manifest.jsonを整備。
+
+### 変更内容
+
+- v1.3.0を直接編集せず、`versions/v1.3.0`をコピーして`versions/v1.3.1`を作成
+- `assets/tsumitate-logo.png`を追加
+- `assets/icon-192.png`、`assets/icon-512.png`、`assets/apple-touch-icon.png`、`assets/favicon.png`を追加
+- ヘッダーのアプリ名テキスト表示をロゴ画像中心の表示へ変更
+- ロゴ画像にアプリ名が含まれるため、見た目上の重複テキストを避け、アクセシビリティ用の見出しは保持
+- サブタイトル`将来の資産をシミュレーションしよう`とリセットボタンは維持
+- `manifest.json`を追加し、アプリ名、short_name、theme_color、background_color、PWAアイコンを指定
+- `index.html`にmanifest、favicon、apple-touch-iconのリンクを追加
+- CSSとJavaScriptの読み込みクエリを`?v=1.3.1`へ更新
+- ロゴ画像の読み込みに`?v=1.3.1`を付与
+- 画面下部のバージョン表示を`つみたてシミュレーター v1.3.1`に更新
+- 既存の計算機能、タブ、数値入力パッド、グラフ、年利比較、推移表、リセット機能は維持
+
+### 保存場所
+
+- `versions/v1.3.1`
+- フォルダ直下の最新版
+
 ## v1.3.0
 
 保存日: 2026-07-03

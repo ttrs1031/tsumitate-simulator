@@ -69,8 +69,34 @@ button {
 .brand-block {
   display: flex;
   align-items: center;
+  flex: 1 1 420px;
   min-width: 0;
-  gap: 10px;
+  gap: 12px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.logo-stack {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.app-logo {
+  display: block;
+  width: clamp(420px, 44vw, 560px);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .brand-mark {
@@ -119,7 +145,8 @@ h1 {
 }
 
 .eyebrow {
-  margin-top: 2px;
+  margin-top: 0;
+  padding-left: 14px;
   color: var(--muted);
   font-size: clamp(0.76rem, 3vw, 0.94rem);
   font-weight: 700;
@@ -139,6 +166,30 @@ h1 {
   content: "↻";
   margin-right: 5px;
   font-weight: 900;
+}
+
+@media (max-width: 639px) {
+  .app-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .brand-block {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .app-logo {
+    width: min(100%, 340px);
+  }
+
+  .header-reset-button {
+    min-height: 36px;
+    margin-left: auto;
+    padding-inline: 9px;
+    font-size: 0.82rem;
+  }
 }
 
 .mode-tabs {
@@ -955,12 +1006,16 @@ footer {
     padding-inline: 12px;
   }
 
-  .app-header {
-    align-items: flex-start;
-  }
-
   h1 {
     white-space: normal;
+  }
+
+  .app-logo {
+    width: min(100%, 300px);
+  }
+
+  .eyebrow {
+    padding-left: 8px;
   }
 
   .summary-grid > div {
